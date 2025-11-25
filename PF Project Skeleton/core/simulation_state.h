@@ -6,7 +6,11 @@
 // ============================================================================
 // Global constants and arrays used by the game.
 // ============================================================================
-
+//Defining maximum rows,cols,trains,switches
+const int max_Rows= 40;
+const int max_Columns= 80;
+const int max_Trains= 50;
+const int max_Switches= 26;
 // ----------------------------------------------------------------------------
 // GRID CONSTANTS
 // ----------------------------------------------------------------------------
