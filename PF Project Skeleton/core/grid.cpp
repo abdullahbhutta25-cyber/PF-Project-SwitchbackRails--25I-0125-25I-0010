@@ -49,9 +49,9 @@ bool isSwitchTile(char tile) {
 // ----------------------------------------------------------------------------
 // Maps 'A'..'Z' to 0..25, else -1.
 // ----------------------------------------------------------------------------
-int getSwitchIndex(char title) {
-    if (title >='A' && title<='Z'){
-        return title -65;
+int getSwitchIndex(char tile) {
+    if (tile >='A' && tile<='Z'){
+        return tile -65;
     }
     return -1;
 
