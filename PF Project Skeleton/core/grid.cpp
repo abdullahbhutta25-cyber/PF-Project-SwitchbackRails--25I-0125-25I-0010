@@ -62,7 +62,12 @@ int getSwitchIndex(char title) {
 // ----------------------------------------------------------------------------
 // Returns true if x,y is a spawn.
 // ----------------------------------------------------------------------------
-bool isSpawnPoint() {
+bool isSpawnPoint(int x,int y) {
+    if (grid[y][x] == 'S'){
+        return true;
+    }
+    return false;
+
 }
 
 // ----------------------------------------------------------------------------
@@ -70,7 +75,11 @@ bool isSpawnPoint() {
 // ----------------------------------------------------------------------------
 // Returns true if x,y is a destination.
 // ----------------------------------------------------------------------------
-bool isDestinationPoint() {
+bool isDestinationPoint(int x,int y) {
+    if (grid[y][x] == 'D'){
+        return true;
+    }
+    return false;
 }
 
 // ----------------------------------------------------------------------------
@@ -78,5 +87,15 @@ bool isDestinationPoint() {
 // ----------------------------------------------------------------------------
 // Returns true if toggled successfully.
 // ----------------------------------------------------------------------------
-bool toggleSafetyTile() {
+bool toggleSafetyTile(int x, int y) {
+    //if the track is straight tab usse banado safety buffer aur iska vice versa
+    if (grid[y][x] == '-'){
+        grid[y][x] = '=';
+        return true;
+    }
+    else if (grid[y][x] == '='){
+        grid[y][x] = '-';
+    }
+    return false;
+
 }

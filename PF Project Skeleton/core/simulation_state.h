@@ -6,10 +6,7 @@
 // ============================================================================
 // Global constants and arrays used by the game.
 // ============================================================================
-<<<<<<< HEAD
-=======
 //Defining maximum rows,cols,trains,switches
->>>>>>> 125f3506931980c411ed9dcd29e71581e70447f7
 const int max_Rows= 40;
 const int max_Columns= 80;
 const int max_Trains= 50;
