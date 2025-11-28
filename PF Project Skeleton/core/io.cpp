@@ -5,6 +5,10 @@
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
+#include <iostream>
+#include <string>
+using namespace std;
+
 
 // ============================================================================
 // IO.CPP - Level I/O and logging
@@ -31,17 +35,17 @@ bool loadLevelFile( string filename )
     while(file >> word)
     {
         if(word=="ROWS:")
-        file >> num_rows;
+        file >> grid_rows;
         else if(word=="COLUMNS:")
-        file >> num_columns;
+        file >> grid_cols;
         else if(word=="MAP;")
         {
             string dummy;
             getline(file, dummy); // to move to next line after MAP;
-            for(int i=0;i<num_rows;i++)
+            for(int i=0;i<grid_rows;i++)
             {
                 getline(file, line);
-                for(int j=0;j<num_columns;j++)
+                for(int j=0;j<grid_cols;j++)
                 {
                     grid[i][j]=line[j];
                 }
@@ -74,19 +78,20 @@ bool loadLevelFile( string filename )
                     file >> temp ; // Read the data about turn
                 }
         }
-        else if(word="TRAINS:")
+        else if(word=="TRAINS:")
         {
-            if (num_trains < MAX_TRAINS) {
+            if (num_trains < max_Trains) 
+            {
                     train_spawn_tick[num_trains] = stoi(word);
                     
                     
                     file >> train_x[num_trains];
                     file >> train_y[num_trains];
                     file >> train_direction[num_trains];
-                    file >> train_color[num_trains];
+                   // file >> train_color [num_trains];
 
                     // 3. Set Status to INACTIVE (it waits for its spawn tick)
-                    train_status[num_trains] = 0; 
+                  //  train_status[num_trains] = 0; 
                     
 
                     // 5. Count this train
@@ -95,7 +100,7 @@ bool loadLevelFile( string filename )
 
     }
 }
-
+ }
 // ----------------------------------------------------------------------------
 // INITIALIZE LOG FILES
 // ----------------------------------------------------------------------------
