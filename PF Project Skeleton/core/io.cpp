@@ -100,6 +100,8 @@ bool loadLevelFile( string filename )
 
     }
 }
+file.close();
+return true;
  }
 // ----------------------------------------------------------------------------
 // INITIALIZE LOG FILES

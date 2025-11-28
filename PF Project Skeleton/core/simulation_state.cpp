@@ -16,19 +16,19 @@
 // TRAINS
 // ----------------------------------------------------------------------------
 int num_trains;
-int train_x[];
- int train_y[];
- int train_direction[];;
- int train_color[];
-int train_spawn_tick[];
-int train_status[];
+int train_x[max_Trains];
+ int train_y[max_Trains];
+ int train_direction[max_Trains];
+ int train_color[max_Trains];
+int train_spawn_tick[max_Trains];
+int train_status[max_Trains];
 
 // ----------------------------------------------------------------------------
 // SWITCHES
 // ----------------------------------------------------------------------------
-int switch_mode[];
- int switch_state[];
-int switch_k_values[][4];
+int switch_mode[max_Switches];
+ int switch_state[max_Switches];
+int switch_k_values[max_Switches][4];
 // ----------------------------------------------------------------------------
 // SPAWN AND DESTINATION POINTS
 // ----------------------------------------------------------------------------

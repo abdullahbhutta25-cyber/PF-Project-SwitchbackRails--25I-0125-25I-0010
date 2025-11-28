@@ -22,20 +22,20 @@ extern int grid_cols;
 // TRAIN CONSTANTS
 // ---------------------------------------------------------------------------
 extern int num_trains;
-extern int train_x[];
-extern int train_y[];
-extern int train_direction[];;
-extern int train_color[];
-extern int train_spawn_tick[];
-extern int train_status[];
+extern int train_x[max_Trains];
+extern int train_y[max_Trains];
+extern int train_direction[max_Trains];;
+extern int train_color[max_Trains];
+extern int train_spawn_tick[max_Trains];
+extern int train_status[max_Trains];
 
 
 // ----------------------------------------------------------------------------
 // SWITCH CONSTANTS
 // ----------------------------------------------------------------------------
-extern int switch_mode[];
-extern int switch_state[];
-extern int switch_k_values[][4];
+extern int switch_mode[max_Switches];
+extern int switch_state[max_Switches];
+extern int switch_k_values[max_Switches][4];
 
 // ----------------------------------------------------------------------------
 // WEATHER CONSTANTS
