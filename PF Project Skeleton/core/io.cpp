@@ -88,10 +88,10 @@ bool loadLevelFile( string filename )
                     file >> train_x[num_trains];
                     file >> train_y[num_trains];
                     file >> train_direction[num_trains];
-                   // file >> train_color [num_trains];
+                   file >> train_color [num_trains];
 
                     // 3. Set Status to INACTIVE (it waits for its spawn tick)
-                  //  train_status[num_trains] = 0; 
+                   train_status[num_trains] = 0; 
                     
 
                     // 5. Count this train
