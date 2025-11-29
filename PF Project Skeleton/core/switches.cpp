@@ -20,7 +20,7 @@ void updateSwitchCounters() {
         int x = train_x[i];
         int y = train_y[i];
 
-        if (isSwitchTile(x, y))
+        if (isSwitchTile(grid[y][x]))
         {
             char tile = grid[y][x];
             int idx = getSwitchIndex(tile); // to convert character into index 0-25
