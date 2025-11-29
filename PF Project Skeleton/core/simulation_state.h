@@ -44,7 +44,7 @@ extern int train_spawn_tick[max_Trains];
 extern int train_status[max_Trains];
 extern int train_dest_x[max_Trains];      // Calculated target X coordinate
 extern int train_dest_y[max_Trains];      // Calculated target Y coordinate
-
+extern int train_next_direction[max_Trains];
 extern int train_next_x[max_Trains];
 extern int train_next_y[max_Trains];
 
@@ -100,6 +100,7 @@ extern bool switch_pending_flip[max_Switches]; // "Deferred Flip" flag (True = f
 // ----------------------------------------------------------------------------
 extern int current_tick;
 
+
 // ----------------------------------------------------------------------------
 // GLOBAL STATE: METRICS
 // ----------------------------------------------------------------------------
@@ -108,7 +109,8 @@ extern int current_tick;
 // ----------------------------------------------------------------------------
 // GLOBAL STATE: EMERGENCY HALT
 // ----------------------------------------------------------------------------
-
+ extern bool emergencyActive = false;
+ extern int emergencyTimer = 0;
 
 // ----------------------------------------------------------------------------
 // INITIALIZATION FUNCTION
