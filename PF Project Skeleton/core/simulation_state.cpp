@@ -61,14 +61,5 @@ int emergencyTimer = 0;
 // ----------------------------------------------------------------------------
 // Called before loading a new level.
 // ----------------------------------------------------------------------------
-void initializeSimulationState() 
-{
-    num_trains = 0;
-    grid_rows = 0;
-    grid_cols = 0;
-    current_tick = 0;
-
-    
+void initializeSimulationState() {
 }
-
-
