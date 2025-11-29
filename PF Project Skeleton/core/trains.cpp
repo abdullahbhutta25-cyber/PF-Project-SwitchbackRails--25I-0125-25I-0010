@@ -141,6 +141,7 @@ int getNextDirection(int trainID, int currentDirection) {
             nextDirection = (currentDirection+1)%4;
         }
     }
+    return nextDirection;
 }
 
 // ----------------------------------------------------------------------------
@@ -213,6 +214,19 @@ int getSmartDirectionAtCrossing(int trainID,int currentDirection) {
 // Fill next positions/directions for all trains.
 // ----------------------------------------------------------------------------
 void determineAllRoutes() {
+    if (emergencyActive == true){
+        for (int i = 0;i<num_trains;i++){
+            if (train_status[i] == 1){
+                train_next_x[i] = train_x[i];
+                train_next_y[i] = train_y[i];
+                train_next_direction[i] = train_direction[i];
+            }
+        }
+        return;
+    }
+    for (int i =0;i<num_trains;i++){
+        determineNextPosition(i);
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -221,6 +235,16 @@ void determineAllRoutes() {
 // Move trains; resolve collisions and apply effects.
 // ----------------------------------------------------------------------------
 void moveAllTrains() {
+    determineAllRoutes(); 
+    detectCollisions();  
+    for (int i = 0; i < num_trains; i++) {
+        if (train_status[i] == 1) {
+            train_x[i] = train_next_x[i];
+            train_y[i] = train_next_y[i];
+            train_direction[i] = train_next_direction[i];
+        }
+    }
+    updateEmergencyHalt();
 }
 
 // ----------------------------------------------------------------------------
@@ -229,6 +253,53 @@ void moveAllTrains() {
 // Resolve same-tile, swap, and crossing conflicts.
 // ----------------------------------------------------------------------------
 void detectCollisions() {
+    for (int i = 0; i < num_trains; i++) {
+        if (train_status[i] != 1) {
+            continue;
+        } 
+
+        for (int j = i + 1; j < num_trains; j++) {
+            if (train_status[j] != 1) {
+                continue;
+            }
+
+            bool sameDestination = false;
+            if (train_next_x[i] == train_next_x[j] && train_next_y[i] == train_next_y[j]) sameDestination = true;
+            else if (train_next_x[i] == train_x[j] && train_next_y[i] == train_y[j] && train_next_x[j] == train_x[i] && train_next_y[j] == train_y[i]){
+                        sameDestination = true;
+                     } 
+
+            if (sameDestination) {
+                int temp1 = train_x[i] - train_dest_x[i];
+                if (temp1 < 0 ){
+                    temp1 = -temp1;
+                }
+                int temp2 = train_y[i] - train_dest_y[i];
+                if (temp2 < 0){
+                    temp2 = -temp2;
+                }
+                int temp3 = train_x[j] - train_dest_x[j];
+                if (temp3 < 0){
+                    temp3 = -temp3;
+                }
+                int temp4 = train_y[j] - train_dest_y[j];
+                if (temp4 < 0){
+                    temp4 = -temp4; 
+                }
+
+                int distance1 = temp1 + temp2;
+                int distance2 = temp3 + temp4;
+
+                if (distance1 > distance2) { 
+                     train_next_x[j] = train_x[j]; 
+                     train_next_y[j] = train_y[j];
+                } else { 
+                     train_next_x[i] = train_x[i]; 
+                     train_next_y[i] = train_y[i];
+                }
+            }
+        }
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -236,7 +307,16 @@ void detectCollisions() {
 // ----------------------------------------------------------------------------
 // Mark trains that reached destinations.
 // ----------------------------------------------------------------------------
-void checkArrivals() {
+void checkArrivals() { 
+    for (int i = 0; i < num_trains; i++) {
+        if (train_status[i] == 1) {
+            // Agar current position == destination position hoagye tou
+            if (train_x[i] == train_dest_x[i] && train_y[i] == train_dest_y[i]) {
+                cout << "Train" << i << " ARRIVED!" << endl;
+                train_status[i] = 2; 
+            }
+        }
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -245,6 +325,11 @@ void checkArrivals() {
 // Apply halt to trains in the active zone.
 // ----------------------------------------------------------------------------
 void applyEmergencyHalt() {
+    if (emergencyActive == false) {
+        emergencyActive = true;
+        emergencyTimer = 10; 
+        cout <<"emergency halt!"<< endl;
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -253,4 +338,11 @@ void applyEmergencyHalt() {
 // Decrement timer and disable when done.
 // ----------------------------------------------------------------------------
 void updateEmergencyHalt() {
+    if (emergencyActive == true) {
+        emergencyTimer--;
+        if (emergencyTimer <= 0) {
+            emergencyActive = false; 
+            cout << "Halt Lifted." << endl;
+        }
+    }
 }
