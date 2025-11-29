@@ -38,7 +38,7 @@ bool loadLevelFile( string filename )
         file >> grid_rows;
         else if(word=="COLUMNS:")
         file >> grid_cols;
-        else if(word=="MAP;")
+        else if(word=="MAP:")
         {
             string dummy;
             getline(file, dummy); // to move to next line after MAP;
@@ -53,7 +53,8 @@ bool loadLevelFile( string filename )
         }
         else if(word=="SWITCHES:")
         {
-            char id = line[0];
+            file >> word;
+            char id = word[0];
                 int idx = getSwitchIndex(id); // Get switch index (0-25)
                 
                 if (idx >= 0) {
@@ -80,6 +81,7 @@ bool loadLevelFile( string filename )
         }
         else if(word=="TRAINS:")
         {
+            file >> word;
             if (num_trains < max_Trains) 
             {
                     train_spawn_tick[num_trains] = stoi(word);

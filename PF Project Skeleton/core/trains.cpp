@@ -20,7 +20,8 @@ using namespace std;
 // Activate trains scheduled for this tick.
 // ----------------------------------------------------------------------------
 void spawnTrainsForTick() {
-    for (int i =0 ;i<num_trains;i++){
+    
+for (int i =0 ;i<num_trains;i++){
         if (train_status[i] == 0 && train_spawn_tick[i] == current_tick  ){
             int spawnX = train_x[i];
             int spawnY = train_y[i];

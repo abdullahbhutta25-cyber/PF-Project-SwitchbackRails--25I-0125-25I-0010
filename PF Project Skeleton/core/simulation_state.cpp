@@ -53,5 +53,14 @@ int switch_k_values[max_Switches][4];
 // ----------------------------------------------------------------------------
 // Called before loading a new level.
 // ----------------------------------------------------------------------------
-void initializeSimulationState() {
+void initializeSimulationState() 
+{
+    num_trains = 0;
+    grid_rows = 0;
+    grid_cols = 0;
+    current_tick = 0;
+
+    
 }
+
+
