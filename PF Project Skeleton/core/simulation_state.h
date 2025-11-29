@@ -109,8 +109,8 @@ extern int current_tick;
 // ----------------------------------------------------------------------------
 // GLOBAL STATE: EMERGENCY HALT
 // ----------------------------------------------------------------------------
- extern bool emergencyActive = false;
- extern int emergencyTimer = 0;
+ extern bool emergencyActive ;
+ extern int emergencyTimer;
 
 // ----------------------------------------------------------------------------
 // INITIALIZATION FUNCTION
