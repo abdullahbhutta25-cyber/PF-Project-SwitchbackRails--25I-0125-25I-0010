@@ -44,7 +44,7 @@ extern int train_spawn_tick[max_Trains];
 extern int train_status[max_Trains];
 extern int train_dest_x[max_Trains];      // Calculated target X coordinate
 extern int train_dest_y[max_Trains];      // Calculated target Y coordinate
-
+extern int train_next_direction[max_Trains];
 extern int train_next_x[max_Trains];
 extern int train_next_y[max_Trains];
 

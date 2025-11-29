@@ -38,7 +38,7 @@ void spawnTrainsForTick() {
             
             }
             else {
-                train_status[1];
+                train_status[i] = 1;
                 cout<<"train "<<i<<"spawned at"<<"("<<spawnX<<","<<spawnY<<")";
             }
         }
@@ -57,11 +57,42 @@ bool determineNextPosition(int trainID) {
         return false;
     }
 
-    int currentdirection = train_direction[trainID];
+    int currentDirection = train_direction[trainID];
     int currentX = train_x[trainID];
     int currentY = train_y[trainID];
     char tile = grid[currentX][currentY];
+
+    int nextDirection = currentDirection;
+
+    if (tile == '+'){
+        nextDirection = getSmartDirectionAtCrossing(trainID,currentDirection);
+    }
+    else {
+        nextDirection = getNextDirection(trainID,currentDirection);
+    }
+    int nextX = currentX;
+    int nextY = currentY;
+
+    if (nextDirection== 0){
+        nextY--;
+    }
+    else if (nextDirection == 1){
+        nextX++;
+    }
+    else if (nextDirection == 2){
+        nextY++;
+    }
+    else if (nextDirection == 3){
+        nextX--;
+    }
+
+    train_next_x[trainID] = nextX;
+    train_next_y[trainID] = nextY;
+    train_next_direction[trainID] = nextDirection;
+    return true;
+
     
+
 
 }
 
@@ -70,7 +101,46 @@ bool determineNextPosition(int trainID) {
 // ----------------------------------------------------------------------------
 // Return new direction after entering the tile.
 // ----------------------------------------------------------------------------
-int getNextDirection() {
+int getNextDirection(int trainID, int currentDirection) {
+    int currentX = train_x[trainID];
+    int currentY = train_y[trainID];
+    char tile = grid[currentX][currentY];
+    int nextDirection = currentDirection;
+    if (tile == '/'){
+        if (currentDirection == 0){
+            nextDirection = 1;
+        }
+        else if (currentDirection == 1){
+            nextDirection = 0;
+        }
+        else if (currentDirection == 2){
+            nextDirection = 3;
+        }
+        else if (currentDirection == 3){
+            nextDirection = 2;
+        }
+    }
+    else if (tile == '\\'){
+        if (currentDirection ==0 ){
+            nextDirection = 3;
+        }
+        else if (currentDirection ==  3){
+            nextDirection = 0;
+        }
+        else if (currentDirection == 1){
+            nextDirection = 2;
+        }
+        else if (currentDirection == 2){
+            nextDirection = 1;
+        }
+
+    }
+    else if (tile >= 'A' && tile <= 'Z'){
+        int switchIndex = getSwitchIndex(tile);
+        if (switch_state[switchIndex] == 1){
+            nextDirection = (currentDirection+1)%4;
+        }
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -78,7 +148,63 @@ int getNextDirection() {
 // ----------------------------------------------------------------------------
 // Choose best direction at '+' toward destination.
 // ----------------------------------------------------------------------------
-int getSmartDirectionAtCrossing() {
+int getSmartDirectionAtCrossing(int trainID,int currentDirection) {
+    int bestDirection = currentDirection;
+    int minDistance = 99999;
+    //peeche konsidirection hai,u turn forbiden
+    int backwardDirection = -1;
+
+    if (currentDirection == 0){ // up ka ulta down 
+        backwardDirection = 2;
+    }
+    else if (currentDirection == 1){ //right ka ulta left
+        backwardDirection = 3;
+    }
+    else if (currentDirection == 2){
+        backwardDirection = 0;
+    } 
+    else if (currentDirection == 3){
+        backwardDirection = 1;
+    }
+    for (int testDirection = 0;testDirection <4;testDirection ++){
+        if (testDirection == backwardDirection){
+            continue;
+        }
+
+        int tempX = train_x[trainID];
+        int tempY = train_y[trainID];
+
+        if (testDirection == 0){
+            tempY--;
+        }
+        else if (testDirection == 1){
+            tempX++;
+        }
+        else if (testDirection == 2){
+            tempY++;
+        }
+        else if (testDirection == 3){
+            tempX--;
+        }
+        if (isInBounds(tempX,tempY) && grid[tempY][tempX] != ' '){
+            int distance1 = tempX - train_dest_x[trainID];
+            if (distance1 < 0){
+                distance1 = -distance1;
+            } 
+            int distance2 = tempY - train_dest_y[trainID];
+            if (distance2 < 0){
+                distance2 = -distance2;
+            }
+            int totalDistance = distance1 + distance2;
+            if (totalDistance < minDistance){
+                minDistance = totalDistance;
+                bestDirection = testDirection;
+            }
+        }
+
+
+    }
+    return bestDirection;
 }
 
 // ----------------------------------------------------------------------------
