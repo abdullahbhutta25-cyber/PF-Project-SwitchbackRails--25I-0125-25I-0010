@@ -36,9 +36,9 @@ bool loadLevelFile( string filename )
     {
         if(word=="ROWS:")
         file >> grid_rows;
-        else if(word=="COLUMNS:")
+        else if(word=="COLS:")
         file >> grid_cols;
-        else if(word=="MAP;")
+        else if(word=="MAP:")
         {
             string dummy;
             getline(file, dummy); // to move to next line after MAP;
@@ -53,7 +53,12 @@ bool loadLevelFile( string filename )
         }
         else if(word=="SWITCHES:")
         {
-            char id = line[0];
+            while (file>>word){
+                if (word == "TRAINS:"){
+                    goto READ_TRAINS;
+                }
+            
+            char id = word[0];
                 int idx = getSwitchIndex(id); // Get switch index (0-25)
                 
                 if (idx >= 0) {
@@ -78,9 +83,11 @@ bool loadLevelFile( string filename )
                     file >> temp ; // Read the data about turn
                 }
         }
+    }
         else if(word=="TRAINS:")
         {
-            if (num_trains < max_Trains) 
+            READ_TRAINS:
+            while (num_trains < max_Trains && file>>word) 
             {
                     train_spawn_tick[num_trains] = stoi(word);
                     
@@ -101,6 +108,7 @@ bool loadLevelFile( string filename )
     }
 }
 file.close();
+initializeLogFiles();
 return true;
  }
 // ----------------------------------------------------------------------------
@@ -109,6 +117,7 @@ return true;
 // Create/clear CSV logs with headers.
 // ----------------------------------------------------------------------------
 void initializeLogFiles() {
+    
 }
 
 // ----------------------------------------------------------------------------
