@@ -45,6 +45,7 @@ bool loadLevelFile( string filename )
             for(int i=0;i<grid_rows;i++)
             {
                 getline(file, line);
+                if (line.length() < grid_cols) line.resize(grid_cols, ' ');
                 for(int j=0;j<grid_cols;j++)
                 {
                     grid[i][j]=line[j];
@@ -79,8 +80,8 @@ bool loadLevelFile( string filename )
                     file >> switch_k_values[idx][2];
                     file >> switch_k_values[idx][3];
 
-                    string temp;
-                    file >> temp ; // Read the data about turn
+                    string temp1,temp2;
+                    file >> temp1>>temp2 ; // Read the data about turn
                 }
         }
     }

@@ -23,6 +23,7 @@ int main(int argc,char* argv[]) {
     string filepath = argv[1];
     loadLevelFile(filepath); 
     initializeSimulation();
+    initializeApp();
     runApp();
     cleanupApp();
     return 0;
