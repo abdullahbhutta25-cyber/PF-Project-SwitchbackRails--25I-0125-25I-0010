@@ -106,7 +106,16 @@ void updateSignalLights() {
 // ----------------------------------------------------------------------------
 // Manually toggle a switch state.
 // ----------------------------------------------------------------------------
-void toggleSwitchState() {
+void toggleSwitchState( int switch_index) {
+    if (switch_index >= 0 && switch_index < max_Switches) 
+    {
+        
+        if (switch_state[switch_index] == 0) {
+            switch_state[switch_index] = 1;
+        } else {
+            switch_state[switch_index] = 0;
+        }
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -115,4 +124,9 @@ void toggleSwitchState() {
 // Return the state for a given direction.
 // ----------------------------------------------------------------------------
 int getSwitchStateForDirection() {
+    if (switch_index < 0 || switch_index >= max_Switches) {
+        return 0; 
+    }
+    
+    return switch_state[switch_index];
 }
