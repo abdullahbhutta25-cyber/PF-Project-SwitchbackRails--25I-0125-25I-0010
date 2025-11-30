@@ -60,7 +60,7 @@ bool determineNextPosition(int trainID) {
     int currentDirection = train_direction[trainID];
     int currentX = train_x[trainID];
     int currentY = train_y[trainID];
-    char tile = grid[currentX][currentY];
+    char tile = grid[currentY][currentX];
 
     int nextDirection = currentDirection;
 

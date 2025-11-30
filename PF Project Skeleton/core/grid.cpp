@@ -95,6 +95,7 @@ bool toggleSafetyTile(int x, int y) {
     }
     else if (grid[y][x] == '='){
         grid[y][x] = '-';
+        return true;
     }
     return false;
 

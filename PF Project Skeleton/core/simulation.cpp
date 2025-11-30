@@ -26,6 +26,8 @@ void initializeSimulation() {
 void simulateOneTick() {
     current_tick++;
     spawnTrainsForTick();
+    updateSwitchCounters();
+    queueSwitchFlips();
     moveAllTrains();
     checkArrivals();
     logTrainTrace();  
