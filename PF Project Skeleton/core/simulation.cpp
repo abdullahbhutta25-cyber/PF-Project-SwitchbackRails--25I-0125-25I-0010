@@ -15,6 +15,8 @@
 // ----------------------------------------------------------------------------
 
 void initializeSimulation() {
+    srand(time(0));
+    initializeSimulationState();
 }
 
 // ----------------------------------------------------------------------------
@@ -22,6 +24,13 @@ void initializeSimulation() {
 // ----------------------------------------------------------------------------
 
 void simulateOneTick() {
+    current_tick++;
+    spawnTrainsForTick();
+    moveAllTrains();
+    checkArrivals();
+    logTrainTrace();  
+    logSwitchState(); 
+    logSignalState(); 
 }
 
 // ----------------------------------------------------------------------------
@@ -29,4 +38,13 @@ void simulateOneTick() {
 // ----------------------------------------------------------------------------
 
 bool isSimulationComplete() {
+    if (num_trains == 0){
+        return false;
+    }
+    for (int i = 0; i < num_trains; i++) {
+        if (train_status[i] == 0 || train_status[i] == 1) {
+            return false; 
+        }
+    }
+    return true;
 }
