@@ -3,7 +3,7 @@
 #include "../core/simulation.h"
 #include "../core/io.h"
 #include <iostream>
-
+using namespace std;
 // ============================================================================
 // MAIN.CPP - Entry point of the application (NO CLASSES)
 // ============================================================================
@@ -19,5 +19,11 @@
 // statistics. Returns 0 on success, 1 on error (e.g., failed to load level
 // file or initialize application).
 // ----------------------------------------------------------------------------
-int main() {
+int main(int argc,char* argv[]) {
+    string filepath = argv[1];
+    loadLevelFile(filepath); 
+    initializeSimulation();
+    runApp();
+    cleanupApp();
+    return 0;
 }
