@@ -123,7 +123,7 @@ void toggleSwitchState( int switch_index) {
 // ----------------------------------------------------------------------------
 // Return the state for a given direction.
 // ----------------------------------------------------------------------------
-int getSwitchStateForDirection() {
+int getSwitchStateForDirection(int switch_index) {
     if (switch_index < 0 || switch_index >= max_Switches) {
         return 0; 
     }
