@@ -117,8 +117,12 @@ return true;
 // Create/clear CSV logs with headers.
 // ----------------------------------------------------------------------------
 void initializeLogFiles() {
-    
-    
+    ofstream traceFile("trace.csv");
+    traceFile<<"tick,train_id,x,y,direction,status"<<endl;
+    traceFile.close();
+    ofstream switchFile("switches.csv");
+    switchFile<<"tick,switch_id,state"<<endl;
+    switchFile.close();    
 }
 
 // ----------------------------------------------------------------------------
@@ -127,6 +131,19 @@ void initializeLogFiles() {
 // Append tick, train id, position, direction, state to trace.csv.
 // ----------------------------------------------------------------------------
 void logTrainTrace() {
+    ofstream file("trace.csv",ios::app);
+
+    for (int i =0;i<num_trains;i++){
+        if (train_status[i] == 1 || train_status[i] == 2){
+            file << current_tick << "," 
+                 << i << "," 
+                 << train_x[i] << "," 
+                 << train_y[i] << "," 
+                 << train_direction[i] << "," 
+                 << train_status[i] << endl;
+        }
+    }
+    file.close();
 }
 
 // ----------------------------------------------------------------------------
@@ -135,14 +152,32 @@ void logTrainTrace() {
 // Append tick, switch id/mode/state to switches.csv.
 // ----------------------------------------------------------------------------
 void logSwitchState() {
-}
+    ofstream file("switches.csv",ios::app);
 
+    for (int i= 0;i<max_Switches;i++){
+        if (switch_k_values[i][0] != 0 || switch_k_values[i][1] != 0) {
+            char id = i + 65;
+            file << current_tick << "," << id << "," << switch_state[i] << endl;
+
+
+        }   
+    }
+}
 // ----------------------------------------------------------------------------
 // LOG SIGNAL STATE
 // ----------------------------------------------------------------------------
 // Append tick, switch id, signal color to signals.csv.
 // ----------------------------------------------------------------------------
 void logSignalState() {
+    ofstream file("signals.csv",ios::app);
+    for (int i= 0;i<max_Switches;i++){
+        if (switch_k_values[i][0] != 0 || switch_k_values[i][1] != 0){
+            char id =i +65;
+            string color = (switch_state[i]==0) ? "GREEN":"YELLOW";
+            file<<current_tick << "," << id << "," << color << endl;
+        }
+    }
+    file.close();
 }
 
 // ----------------------------------------------------------------------------
@@ -151,4 +186,8 @@ void logSignalState() {
 // Write summary metrics to metrics.txt.
 // ----------------------------------------------------------------------------
 void writeMetrics() {
+    ofstream file("metrics.txt");
+    file<<"Total Trains: "<<num_trains<<endl;
+    file<<"Time: "<<current_tick<<endl;
+    file.close();
 }
